@@ -30,6 +30,14 @@ npm run dev      # build + local preview
 npm run deploy   # build + deploy
 ```
 
+## /catalogue
+
+`catalogue.html` is the Narra Enterprises demo catalogue: four pages packed into
+one AES-GCM encrypted file with its own password gate, like `gym-master-plan.html`.
+It is generated from the private `narraenterprises` repo
+(`node scripts/encrypt-catalogue.mjs <path>/catalogue.html`). Regenerate it there
+to change the content or the password; never edit it here.
+
 ## Domain
 
 `nskr.in` is registered at Spaceship. As of the last check its nameservers are
