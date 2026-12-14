@@ -9,6 +9,8 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     if (!url.hostname.startsWith("catalogue.")) return env.ASSETS.fetch(request);
-    return env.ASSETS.fetch(new Request(new URL("/catalogue" + url.search, url), request));
+    // catalogue.nskr.in/guide is the team-only scoping guide (its own password).
+    const page = url.pathname.replace(/\/+$/, "") === "/guide" ? "/catalogue-guide" : "/catalogue";
+    return env.ASSETS.fetch(new Request(new URL(page + url.search, url), request));
   },
 };

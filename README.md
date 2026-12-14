@@ -41,6 +41,10 @@ to change the content or the password; never edit it here.
 It is served at `nskr.in/catalogue` and at `catalogue.nskr.in`. The second one is
 what `src/worker.js` is for: on that hostname every request gets the catalogue page.
 
+`catalogue-guide.html` is the team-only scoping guide, built the same way with a
+separate password (`... encrypt-catalogue.mjs guide <path>/catalogue-guide.html`).
+It is served at `catalogue.nskr.in/guide` and `nskr.in/catalogue-guide`.
+
 ## Domain
 
 `nskr.in` is registered at Spaceship. As of the last check its nameservers are
