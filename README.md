@@ -38,6 +38,9 @@ It is generated from the private `narraenterprises` repo
 (`node scripts/encrypt-catalogue.mjs <path>/catalogue.html`). Regenerate it there
 to change the content or the password; never edit it here.
 
+It is served at `nskr.in/catalogue` and at `catalogue.nskr.in`. The second one is
+what `src/worker.js` is for: on that hostname every request gets the catalogue page.
+
 ## Domain
 
 `nskr.in` is registered at Spaceship. As of the last check its nameservers are
