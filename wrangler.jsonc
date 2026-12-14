@@ -1,11 +1,18 @@
 {
-	// Assets-only Worker — no "main" script. `npm run build` stages the site
+	// Static site. The only script (src/worker.js) points catalogue.nskr.in at
+	// the catalogue page; everything else goes straight to the assets.
+	// `npm run build` stages the site
 	// into dist/ first; the repo root is not served directly because it also
 	// contains design explorations and ~30 MB of unused source images.
 	"name": "nskr",
 	"compatibility_date": "2026-08-14",
+	"main": "./src/worker.js",
 	"assets": {
-		"directory": "./dist"
+		"directory": "./dist",
+		"binding": "ASSETS",
+		// Needed so the script sees requests for catalogue.nskr.in before the
+		// assets layer answers them with the portfolio home page.
+		"run_worker_first": true
 	},
 
 	// Both must be set explicitly. Adding a "routes" block makes Wrangler
@@ -18,6 +25,7 @@
 	// DNS records — delete those under DNS → Records first.
 	"routes": [
 		{ "pattern": "nskr.in", "custom_domain": true },
-		{ "pattern": "www.nskr.in", "custom_domain": true }
+		{ "pattern": "www.nskr.in", "custom_domain": true },
+		{ "pattern": "catalogue.nskr.in", "custom_domain": true }
 	]
 }
