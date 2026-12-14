@@ -26,6 +26,10 @@ cp gym-master-plan.html dist/
 # narraenterprises repo (scripts/encrypt-catalogue.mjs); do not edit by hand.
 cp catalogue.html dist/
 
+# /catalogue-guide — team-only scoping guide for the catalogue. Same scheme,
+# its own password. Generated the same way (... encrypt-catalogue.mjs guide).
+cp catalogue-guide.html dist/
+
 # The five JSX modules index.html pulls in, in load order.
 cp site-data.jsx anim-utils.jsx hero-canvas.jsx ghibli-character.jsx site-sections.jsx dist/
 
