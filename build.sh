@@ -16,6 +16,11 @@ cp index.html site.css avatar.png dist/
 # never stored here); the file is the password gate + ciphertext in one page.
 cp gym-master-plan.html dist/
 
+# /catalogue — Narra Enterprises demo catalogue, same scheme: AES-GCM ciphertext
+# plus its own password gate in one file. Generated from the private
+# narraenterprises repo (scripts/encrypt-catalogue.mjs); do not edit by hand.
+cp catalogue.html dist/
+
 # The five JSX modules index.html pulls in, in load order.
 cp site-data.jsx anim-utils.jsx hero-canvas.jsx ghibli-character.jsx site-sections.jsx dist/
 
